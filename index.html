@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pariwisata Daerah - Destinasi Wisata Terbaik</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Slab:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+  </head>
+  <body>
+    <!-- Header & Navigasi -->
+    <header class="header">
+      <div class="container">
+        <div class="logo-container">
+          <div class="logo">
+            <i class="fas fa-mountain-sun"></i>
+            <h1>Pariwisata<span>Daerah</span></h1>
+          </div>
+          <p class="slogan">Keindahan Alam dan Budaya Nusantara</p>
+        </div>
+
+        <nav class="navbar">
+          <ul class="nav-menu">
+            <li>
+              <a href="#home" class="nav-link active"
+                ><i class="fas fa-home"></i> Beranda</a
+              >
+            </li>
+            <li>
+              <a href="#about" class="nav-link"
+                ><i class="fas fa-info-circle"></i> Tentang Daerah</a
+              >
+            </li>
+            <li>
+              <a href="#destinations" class="nav-link"
+                ><i class="fas fa-map-marked-alt"></i> Destinasi Wisata</a
+              >
+            </li>
+            <li>
+              <a href="#map" class="nav-link"
+                ><i class="fas fa-map"></i> Peta & Lokasi</a
+              >
+            </li>
+            <li>
+              <a href="#accommodation" class="nav-link"
+                ><i class="fas fa-hotel"></i> Akomodasi</a
+              >
+            </li>
+            <li>
+              <a href="#culinary" class="nav-link"
+                ><i class="fas fa-utensils"></i> Kuliner</a
+              >
+            </li>
+            <li>
+              <a href="#events" class="nav-link"
+                ><i class="fas fa-calendar-alt"></i> Event</a
+              >
+            </li>
+          </ul>
+
+          <div class="hamburger">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Beranda/Home Section -->
+    <section id="home" class="section active">
+      <div class="home-banner">
+        <div class="banner-slide active">
+          <img
+            src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+            alt="Pantai Indah"
+          />
+          <div class="banner-content">
+            <h2>Pantai Indah dengan Pasir Putih</h2>
+            <p>Destinasi favorit wisatawan untuk menikmati matahari terbenam</p>
+          </div>
+        </div>
+        <div class="banner-slide">
+          <img
+            src="https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+            alt="Gunung Megah"
+          />
+          <div class="banner-content">
+            <h2>Gunung Megah dengan Udara Segar</h2>
+            <p>Tempat terbaik untuk petualangan dan pendakian</p>
+          </div>
+        </div>
+        <div class="banner-slide">
+          <img
+            src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+            alt="Air Terjun Eksotis"
+          />
+          <div class="banner-content">
+            <h2>Air Terjun Eksotis yang Menyegarkan</h2>
+            <p>Aliran air jernih di tengah hutan hijau</p>
+          </div>
+        </div>
+
+        <button class="banner-btn prev-btn">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="banner-btn next-btn">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <div class="banner-dots">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="home-content">
+          <h2 class="section-title">Selamat Datang di Pariwisata Daerah</h2>
+          <p class="section-subtitle">
+            Temukan keindahan alam, kekayaan budaya, dan pengalaman tak
+            terlupakan di daerah kami
+          </p>
+
+          <div class="destinations-summary">
+            <div class="summary-card">
+              <div class="summary-icon">
+                <i class="fas fa-mountain"></i>
+              </div>
+              <h3>Wisata Alam</h3>
+              <p>15+ destinasi alam menakjubkan</p>
+            </div>
+            <div class="summary-card">
+              <div class="summary-icon">
+                <i class="fas fa-landmark"></i>
+              </div>
+              <h3>Wisata Budaya</h3>
+              <p>8 situs bersejarah dan budaya</p>
+            </div>
+            <div class="summary-card">
+              <div class="summary-icon">
+                <i class="fas fa-umbrella-beach"></i>
+              </div>
+              <h3>Wisata Buatan</h3>
+              <p>5 tempat rekreasi keluarga</p>
+            </div>
+            <div class="summary-card">
+              <div class="summary-icon">
+                <i class="fas fa-utensils"></i>
+              </div>
+              <h3>Kuliner Khas</h3>
+              <p>20+ makanan dan minuman tradisional</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tentang Daerah Section -->
+    <section id="about" class="section">
+      <div class="container">
+        <h2 class="section-title">Tentang Daerah Kami</h2>
+        <p class="section-subtitle">
+          Mengenal lebih dekat sejarah, budaya, dan keindahan alam daerah kami
+        </p>
+
+        <div class="about-content">
+          <div class="about-image">
+            <img
+              src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+              alt="Pemandangan Daerah"
+            />
+          </div>
+
+          <div class="about-details">
+            <div class="about-item">
+              <h3><i class="fas fa-history"></i> Sejarah Singkat</h3>
+              <p>
+                Daerah ini telah dihuni sejak abad ke-15 dengan sejarah panjang
+                sebagai pusat perdagangan rempah-rempah. Banyak peninggalan
+                sejarah yang masih terjaga hingga sekarang.
+              </p>
+            </div>
+
+            <div class="about-item">
+              <h3><i class="fas fa-globe-asia"></i> Letak Geografis</h3>
+              <p>
+                Terletak di kawasan pesisir dengan perpaduan pegunungan dan
+                pantai. Memiliki iklim tropis dengan suhu rata-rata 25-30°C
+                sepanjang tahun.
+              </p>
+            </div>
+
+            <div class="about-item">
+              <h3>
+                <i class="fas fa-hands-helping"></i> Budaya & Kearifan Lokal
+              </h3>
+              <p>
+                Masyarakat daerah ini sangat menjaga adat istiadat dengan
+                berbagai ritual tradisional, tarian khas, dan kerajinan tangan
+                yang unik.
+              </p>
+            </div>
+
+            <div class="about-item">
+              <h3>
+                <i class="fas fa-bullseye"></i> Visi Pengembangan Pariwisata
+              </h3>
+              <p>
+                Menjadi destinasi pariwisata berkelanjutan yang mengedepankan
+                pelestarian alam dan budaya, serta memberikan manfaat ekonomi
+                bagi masyarakat lokal.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Destinasi Wisata Section -->
+    <section id="destinations" class="section">
+      <div class="container">
+        <h2 class="section-title">Destinasi Wisata</h2>
+        <p class="section-subtitle">
+          Temukan tempat-tempat menarik untuk dikunjungi di daerah kami
+        </p>
+
+        <div class="category-filter">
+          <button class="filter-btn active" data-filter="all">Semua</button>
+          <button class="filter-btn" data-filter="alam">Wisata Alam</button>
+          <button class="filter-btn" data-filter="budaya">Wisata Budaya</button>
+          <button class="filter-btn" data-filter="buatan">Wisata Buatan</button>
+        </div>
+
+        <div class="destinations-container">
+          <!-- Destinasi akan diisi oleh JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Peta dan Lokasi Section -->
+    <section id="map" class="section">
+      <div class="container">
+        <h2 class="section-title">Peta dan Lokasi Wisata</h2>
+        <p class="section-subtitle">
+          Temukan rute dan akses menuju destinasi wisata favorit
+        </p>
+
+        <div class="map-container">
+          <div id="map-view" class="map-view"></div>
+
+          <div class="map-info">
+            <h3>Informasi Lokasi</h3>
+            <div class="location-details">
+              <div class="location-item">
+                <h4><i class="fas fa-map-marker-alt"></i> Lokasi Strategis</h4>
+                <p>
+                  Destinasi wisata tersebar di seluruh wilayah dengan akses yang
+                  mudah dijangkau.
+                </p>
+              </div>
+              <div class="location-item">
+                <h4><i class="fas fa-route"></i> Rute Perjalanan</h4>
+                <p>
+                  Tersedia berbagai pilihan transportasi darat dan laut menuju
+                  destinasi wisata.
+                </p>
+              </div>
+              <div class="location-item">
+                <h4><i class="fas fa-bus"></i> Akses Transportasi</h4>
+                <p>
+                  Dapat diakses dengan kendaraan pribadi, angkutan umum, dan
+                  transportasi online.
+                </p>
+              </div>
+              <div class="location-item">
+                <h4><i class="fas fa-road"></i> Jarak dari Pusat Kota</h4>
+                <p>
+                  Destinasi wisata terdekat hanya 10 menit dari pusat kota,
+                  terjauh 2 jam perjalanan.
+                </p>
+              </div>
+            </div>
+
+            <div class="transport-tips">
+              <h4><i class="fas fa-lightbulb"></i> Tips Transportasi</h4>
+              <ul>
+                <li>
+                  Gunakan kendaraan pribadi untuk fleksibilitas perjalanan
+                </li>
+                <li>Tersedia rental motor dan mobil di pusat kota</li>
+                <li>Gunakan transportasi umum untuk pengalaman lokal</li>
+                <li>
+                  Pertimbangkan tur terorganisir untuk destinasi terpencil
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Akomodasi Section -->
+    <section id="accommodation" class="section">
+      <div class="container">
+        <h2 class="section-title">Akomodasi</h2>
+        <p class="section-subtitle">
+          Temukan tempat menginap yang nyaman untuk kunjungan Anda
+        </p>
+
+        <div class="accommodation-container">
+          <!-- Akomodasi akan diisi oleh JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Kuliner Khas Daerah Section -->
+    <section id="culinary" class="section">
+      <div class="container">
+        <h2 class="section-title">Kuliner Khas Daerah</h2>
+        <p class="section-subtitle">
+          Nikmati kelezatan makanan dan minuman tradisional daerah kami
+        </p>
+
+        <div class="culinary-container">
+          <!-- Kuliner akan diisi oleh JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Event dan Agenda Wisata Section -->
+    <section id="events" class="section">
+      <div class="container">
+        <h2 class="section-title">Event dan Agenda Wisata</h2>
+        <p class="section-subtitle">
+          Jangan lewatkan acara menarik sepanjang tahun di daerah kami
+        </p>
+
+        <div class="events-container">
+          <!-- Events akan diisi oleh JavaScript -->
+        </div>
+
+        <div class="calendar-container">
+          <h3>Kalender Kegiatan 2023</h3>
+          <div class="calendar">
+            <div class="calendar-month">
+              <h4>Juli</h4>
+              <div class="calendar-day event">
+                <span class="day">15</span>
+                <span class="event-title">Festival Budaya</span>
+              </div>
+            </div>
+            <div class="calendar-month">
+              <h4>Agustus</h4>
+              <div class="calendar-day event">
+                <span class="day">17</span>
+                <span class="event-title">Lomba Dayung Tradisional</span>
+              </div>
+            </div>
+            <div class="calendar-month">
+              <h4>September</h4>
+              <div class="calendar-day event">
+                <span class="day">22</span>
+                <span class="event-title">Pameran Kerajinan</span>
+              </div>
+            </div>
+            <div class="calendar-month">
+              <h4>Oktober</h4>
+              <div class="calendar-day event">
+                <span class="day">10</span>
+                <span class="event-title">Festival Kuliner</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-logo">
+            <div class="logo">
+              <i class="fas fa-mountain-sun"></i>
+              <h2>Pariwisata<span>Daerah</span></h2>
+            </div>
+            <p>
+              Mengembangkan pariwisata berkelanjutan yang menghargai alam dan
+              budaya lokal.
+            </p>
+          </div>
+
+          <div class="footer-links">
+            <h3>Menu Cepat</h3>
+            <ul>
+              <li><a href="#home">Beranda</a></li>
+              <li><a href="#about">Tentang Daerah</a></li>
+              <li><a href="#destinations">Destinasi Wisata</a></li>
+              <li><a href="#map">Peta & Lokasi</a></li>
+              <li><a href="#accommodation">Akomodasi</a></li>
+              <li><a href="#culinary">Kuliner</a></li>
+              <li><a href="#events">Event</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-contact">
+            <h3>Kontak Informasi</h3>
+            <p>
+              <i class="fas fa-map-marker-alt"></i> Jl. Wisata No. 123, Kota
+              Pariwisata
+            </p>
+            <p><i class="fas fa-phone"></i> (021) 1234-5678</p>
+            <p><i class="fas fa-envelope"></i> info@pariwisatadaerah.id</p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>
+            &copy; 2023 Website Informasi Pariwisata Daerah. Hak Cipta
+            Dilindungi.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Modal untuk detail destinasi -->
+    <div id="destinationModal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <div id="modalBody">
+          <!-- Konten modal akan diisi oleh JavaScript -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
